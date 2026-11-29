@@ -150,7 +150,7 @@ function MuChoQuestion() {
             if (isHost.current) {
                 navigate('/results/host')
             } else {
-                navigate('results/player')
+                window.location.replace(`${siteBaseUrl}/results/player`);
             }
         })
 

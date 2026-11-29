@@ -17,13 +17,13 @@ db.pragma('journal_mode = WAL');
 const httpServer = createServer(app)
 const io = new Server(httpServer, {
   cors: {
-    origin: ["http://localhost:5173", "http://192.168.68.100:5173", "https://kvisser.santtu.uk", "https://kysely.santtu.uk"],
+    origin: ["http://localhost:5173", "http://192.168.68.100:5173", "https://kvisser.santtu.uk", "https://kysely.santtu.uk", "http://100.76.139.104:5173"],
     credentials: true
   }
 });
 
 app.use(responseTime((req, res, time) => { 
-  console.log(`${req.method} ${req.originalUrl} ${res.statusCode} - ${time.toFixed(2)} ms`);
+  console.log(`${req.method} ${req.originalUrl} ${res.statusCode} - ${time.toFixed(2)} ms`)
 }));
 
 function setInactivePlayers(room) {
@@ -162,7 +162,7 @@ io.on("connection", (socket) => {
 
 
 const corsOptions = {
-    origin: ["http://localhost:5173", "http://192.168.68.100:5173", "https://kvisser.santtu.uk", "https://kysely.santtu.uk"],
+    origin: ["http://localhost:5173", "http://192.168.68.100:5173", "https://kvisser.santtu.uk", "https://kysely.santtu.uk", "http://100.76.139.104:5173"],
     credentials: true
 }
 
@@ -1854,7 +1854,11 @@ app.get('/v1/finalresults/player/:roomcode/:uuid', (req, res) => {
   let found = false;
   for (let i = 0; i < gamePlayerList.length; i++) {
     if (!found && gamePlayerList[i].uuid != uuid) {
+      console.log(gamePlayerList[i].uuid + " != " + uuid)
       placement++;
+    }
+    if (gamePlayerList[i].uuid == uuid) {
+      found = true;
     }
   }
   console.log("placement: " + placement); 
