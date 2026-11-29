@@ -350,18 +350,16 @@ function MuChoQuestion() {
         }
 
         if (results) {
-            let maxheight = 0.25;
+            let adjustableSpace = 0.2;
+            let minbarHeightVh = 8;
             let totalCount = results.reduce((acc, result) => acc + result.count, 0);
             if (totalCount === 0) {
                 totalCount = 1;
             }
             results.forEach((result, index) => {
                 let percentage = (result.count / totalCount) * 100;
-                if (percentage < 20) {
-                    percentage = 20;
-                }
                 console.log("percentage: " + percentage)
-                answerResultBarRefs.current[index].style.height = percentage * maxheight + "vh";
+                answerResultBarRefs.current[index].style.height = minbarHeightVh + (percentage * adjustableSpace) + "vh";
                 answerResultBarRefs.current[index].style.width = 80 / results.length + "vw";
                 
             });
