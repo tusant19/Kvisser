@@ -172,11 +172,11 @@ function MuChoQuestion() {
                 }
             } else if (answerOptions?.length == 2) {
                 if (answerOptionRefs.current[1]) {
-                    answerOptionRefs.current[1].style.gridRow = "7";
+                    answerOptionRefs.current[1].style.gridRow = "7 / span 3";
                     answerOptionRefs.current[1].style.gridColumn = "2";
                 }
                 if (answerOptionRefs.current[2]) {
-                    answerOptionRefs.current[2].style.gridRow = "7";
+                    answerOptionRefs.current[2].style.gridRow = "7 / span 3";
                     answerOptionRefs.current[2].style.gridColumn = "4";
                 }
             } else if (answerOptions?.length == 3) {
@@ -232,6 +232,9 @@ function MuChoQuestion() {
                 answerOptionColorSpotRefs.current[i + 1].style.backgroundColor = color;
             }
         }
+
+        //set text sizes
+        dynamicTextSizeForAnswerOptions();
     }
 
     useEffect(() => {
@@ -386,6 +389,23 @@ function MuChoQuestion() {
         socket.emit("skipQuestion", roomCodeLoStor, localStorage.getItem("uuid"))
     }
 
+    function dynamicTextSizeForAnswerOptions() {
+        if (answerOptions?.length > 0) {
+            for (let i = 0; i < answerOptions?.length; i++) {
+                let answerOption = answerOptionRefs.current[i + 1];
+                if (answerOption) {
+                    let textElement = answerOption.querySelector('p');
+                    if (textElement) {
+                        textElement.style.fontSize = '4vh';
+                        for (let s = 3; s > 0.5 && (textElement.scrollWidth > answerOption.clientWidth || textElement.scrollHeight > answerOption.clientHeight); s -= 0.1) {
+                            textElement.style.fontSize = s + 'vh';
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     return (
         <div className='muChoPage'>
             <TopBar />
@@ -415,7 +435,7 @@ function MuChoQuestion() {
                 
                     {answerOptions?.map((answer, order_number) => (
                         <div key={order_number} ref={el => answerOptionRefs.current[order_number + 1] = el} onClick={() => handleAnswerOptionClick(answer?.order_number || order_number + 1)} className='answerOption'>
-                            <p>{answer?.answer}</p>
+                            <p className='muChoAnswerOptionText'>{answer?.answer}</p>
                             <div className='muChoAnswerOptionColorSpot' ref={el => answerOptionColorSpotRefs.current[order_number + 1] = el}></div>
                         </div>
                     ))}
