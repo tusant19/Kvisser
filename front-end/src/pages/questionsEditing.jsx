@@ -466,7 +466,7 @@ function QuestionsEditing() {
                                 <button type="button" onClick={function () { setCorrectAnswer(index); }} className={'questionEditorCorrectAnswer' + (answer.is_correct ? ' selected' : '')}>
                                     {answer.is_correct && <img src={correctSymbol} alt="" />}
                                 </button>
-                                <input type="text" value={answer.answer} placeholder="Answer" onChange={function (event) { changeAnswer(index, event); }} className="questionEditorAnswerInput" />
+                                <textarea type="text" value={answer.answer} placeholder="Answer" onChange={function (event) { changeAnswer(index, event); }} className="questionEditorAnswerInput"> </textarea>
                                 {draft.answers.length > 2 && <button type="button" onClick={function () { deleteAnswerOption(index); }} className="questionEditorDeleteAnswer">X</button>}
                             </div>
                         );
