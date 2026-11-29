@@ -3,17 +3,18 @@ function pseudoRandomizeArrayOrder(array, text) {
     console.log("pseudoRandomizeArrayOrder called with array: ", array, " and text: ", text);
     let seed = 0;
     for (let i = 0; i < text.length; i++) {
-        seed += text.charCodeAt(i);
+        seed = ((seed << 5) - seed + text.charCodeAt(i)) | 0;
     }
     for (let i = 0; i < array.length; i++) {
         for (let j = 0; j < array[i].answer.length; j++) {
-            seed += array[i].answer.charCodeAt(j);
+            seed = ((seed << 5) - seed + array[i].answer.charCodeAt(j)) | 0;
         }
     }
-    seed = seed % 2147483647;
+    seed = Math.abs(seed) % 2147483647;
+    if (seed === 0) seed = 1;
     function random() {
         seed = (seed * 48271) % 2147483647;
-        return (seed - 1) / 2147483646;
+        return seed / 2147483647;
     }
     let shuffledArray = [...array];
     for (let i = shuffledArray.length - 1; i > 0; i--) {
