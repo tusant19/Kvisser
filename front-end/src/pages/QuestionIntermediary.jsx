@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import TopBar from '../components/TopBar';
 import apiBaseUrl from '../components/apiAdress.js';
 import './QuestionIntermediary.css';
-import bottomBar from '../components/BottomBar';
+import BottomBar from '../components/BottomBar';
 
 function QuestionIntermediary() {
     const navigate = useNavigate();
@@ -79,6 +79,7 @@ function QuestionIntermediary() {
                     <p className='questionIntermediaryQuestionScore'>{points}</p>
                 </div>
             </div>
+            <BottomBar />
         </div>
     )
 

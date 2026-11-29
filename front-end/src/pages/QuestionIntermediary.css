@@ -1,0 +1,72 @@
+.questionIntermediaryQuestionIndex {
+    position: fixed;
+    top: 8dvh;
+    left: 2vw;
+    background-color: white;
+    padding: 1vh 1vh;
+    border: 2px solid var(--border1);
+    border-radius: 2vh;
+}
+
+.questionIntermediaryTimerText {
+    position: fixed;
+    top: 8dvh;
+    right: 2vw;
+    background-color: white;
+    padding: 1vh 1vw;
+    border: 2px solid var(--border1);
+    border-radius: 2vh;
+}
+
+.questionIntermediaryPageMain {
+    min-height: 85.5dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg1);
+    text-align: center;
+}
+
+.questionIntermediaryDetailsDiv {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.questionIntermediaryQuestionType {
+    margin: 0;
+    background-color: white;
+    width: fit-content;
+    max-width: 300px;
+    padding: 0.8vh 3vw;
+    border-top-right-radius: 1vh;
+    border-top-left-radius: 1vh;
+    border-top: 2px solid var(--border1);
+    border-left: 2px solid var(--border1);
+    border-right: 2px solid var(--border1);
+}
+
+.questionIntermediaryQuestionText {
+    margin: 0;
+    width: 98vw;
+    max-width: 600px;
+    background-color: white;
+    padding: 1vh 1vw;
+    border-radius: 1vh;
+    border: 2px solid var(--border1);
+}
+
+.questionIntermediaryQuestionScore {
+    border-bottom: 2px solid var(--border1);
+    border-left: 2px solid var(--border1);
+    border-right: 2px solid var(--border1);
+    margin: 0;
+    background-color: white;
+    width: fit-content;
+    max-width: 300px;
+    padding: 0.8vh 3vw;
+    border-bottom-right-radius: 1vh;
+    border-bottom-left-radius: 1vh;
+    
+}
