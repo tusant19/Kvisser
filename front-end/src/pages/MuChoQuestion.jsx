@@ -242,9 +242,9 @@ function MuChoQuestion() {
         let hasSentLateAnswer = false;
         let timeLeft = seconds;
         const timer = setInterval(() => {
-            timeLeft -= 1;
+            timeLeft -= 0.04;
             let percentage = (timeLeft / seconds) * 100;
-            let wholeNumberPercentage = Math.floor(percentage);
+            let wholeNumberPercentage = percentage;
             if (wholeNumberPercentage < 0) {
                 wholeNumberPercentage = 0;
                 timeLeft = 0;
@@ -279,7 +279,7 @@ function MuChoQuestion() {
                     setIsFinalized(true);
                 }
             }
-        }, 1000);
+        }, 40);
     }
 
 
