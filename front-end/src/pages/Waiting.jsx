@@ -68,7 +68,7 @@ function Waiting() {
         })
         socket.on("nextQuestionSwap", (type) => {
             console.log("NQS")
-            navigate(`/${type}`);
+            navigate(`/intermediary`);
         })
 
         return () => {

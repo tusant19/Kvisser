@@ -43,7 +43,7 @@ function HostWaiting() {
         })
         socket.on("nextQuestionSwap", (type) => {
             console.log("NQS")
-            navigate(`/${type}`);
+            navigate(`/intermediary`);
         })
         socket.emit("joinRoomAsHost", roomCode, uuid)
 

@@ -66,15 +66,23 @@ function AnswerStatus() {
     useEffect(() => {
         let socket = io(apiBaseUrl)
         socket.emit("joinRoom", roomCodeLoStor, uuid)
+        socket.emit("handshake", roomCodeLoStor, uuid)
+        socket.on("handshakeSuccess", (roomCode, uuid) => {
+            if (roomCode === roomCodeLoStor && uuid === localStorage.getItem("uuid")) {
+                console.log("Handshake successful");
+            } else {
+                console.error("Handshake failed: roomCode or uuid mismatch");
+            }
+        })
         socket.on("nextQuestionSwap", (type) => {
             console.log("NQS")
-            navigate(`/${type}`);
+            navigate(`/intermediary`);
         });
         socket.on("goToFinalResults", () => {
             navigate('/results/player')
         })
         return () => socket.disconnect()
-    }, [])
+    }, [roomCodeLoStor, uuid, navigate]);
 
     return (
         <div className="answerStatusPage">

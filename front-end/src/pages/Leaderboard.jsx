@@ -31,7 +31,7 @@ function Leaderboard() {
         socket.on("nextQuestionSwap", (type) => {
             console.log("NQS")
             socket.disconnect();
-            navigate(`/${type}`);
+            navigate(`/intermediary`);
         });
         socket.emit("nextQuestionFromLeaderboard", roomCodeLoStor, uuid)
         

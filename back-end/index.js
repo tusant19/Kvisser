@@ -157,7 +157,16 @@ io.on("connection", (socket) => {
       console.log("approved")
       io.to(roomCode + "host").to(roomCode).emit("goToFinalResults");
     }
-  })
+  });
+  socket.on("testHandshake", (roomCode, uuid) => {
+    let host = getHostUuid.get(roomCode);
+    if (host?.uuid == uuid) {
+      io.to(roomCode + "host").emit("handshakeSuccess", (roomCode, uuid));
+    } else {
+      io.emit("handshakeSuccess", (roomCode, uuid));
+    }
+
+  });
 });
 
 
@@ -1926,7 +1935,52 @@ app.get('/v1/finalresults/host/:roomcode', (req, res) => {
     {
       title: title,
       players: sanitizedPlayers,
-      gameUUID: game?.public_uuid,
+      gameUUID: game?.public_uuid
     }
   )
+})
+
+app.get('/v1/questionintermediary/:roomcode', (req, res) => {
+  console.log("question intermediary request received for roomcode: " + req.params?.roomcode)
+  let roomCode = req.params?.roomcode
+  if (roomCode == null || roomCode == undefined || roomCode == '') {
+    console.log("qeustion intermediary roomcode missing")
+    res.sendStatus(422)
+  }
+  let game = getMostRecentGameByCodeNoActive.get(roomCode)
+  if (game == null || game == undefined) {
+    console.log("question intermediary game not found")
+    return res.sendStatus(404)
+  }
+  let questionCount = getQuestionCountByRoomCode.get(roomCode)['COUNT(*)']
+  if (questionCount == null || questionCount == undefined) {
+    console.log("question intermediary question count not found")
+    return res.sendStatus(404)
+  }
+  let questionNumber = Math.floor(game?.state / 2)
+  let question = getQuestionByRoomCodeAndOrder.get(roomCode, questionNumber)
+  let questionTitle = question?.title
+  if (questionTitle == null || questionTitle == undefined) {
+    console.log("question intermediary question title not found")
+    return res.sendStatus(404)
+  }
+  let type = question?.type
+  if (type == null || type == undefined) {
+    console.log("question intermediary question type not found")
+    return res.sendStatus(404)
+  }
+  let scoreValue = question?.score_value
+  if (scoreValue == null || scoreValue == undefined) {
+    console.log("question intermediary question score value not found")
+    return res.sendStatus(404)
+  }
+  return res.json({
+    questionIndex: questionNumber,
+    questionTitle: questionTitle,
+    questionType: type,
+    pointValue: scoreValue,
+    questionIndex: questionNumber,
+    questionTotal: questionCount,
+    timeWaiting: 10
+  })
 })
