@@ -227,7 +227,7 @@
 .gameResultsQuestionAnswersList {
     background-color: white;
     box-sizing: border-box;
-    border: 2px solid var(--border1);
+    border: 0px solid var(--border1);
     padding: 2vh 2vw;
     
 }
@@ -239,4 +239,10 @@
 
 .gameResultsQuestionAnswerItem p {
     margin: 0;
+}
+
+.gameResultsQuestionCollapseContent {
+    background-color: white;
+    box-sizing: border-box;
+    border: 2px solid var(--border1);
 }
