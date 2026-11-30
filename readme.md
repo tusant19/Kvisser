@@ -27,6 +27,8 @@ IMPORTANT
  - You can access the quiz editor after you create a quiz by clicking the associated button in the screen you'll be taken to after creation
  - You can access your game details after you host a game yet again in the profile. Click see details to see the leaderboard and what everyone answered.
  - Changing your username can be done trough the account page
+ - To see their respective final results page you'll have to play a full game as a host or player.
+ - To see the intermediary page between questions you just have to start a game
 
 
 <p>Note: the page for changing your password is in your account page.</p>
@@ -77,7 +79,11 @@ Current features that exist:
 
 <p>The details page of a game you've hosted showing the leaderboard and what everyone has answered (yet again missing images)</p>
 
-<p>The page for changing your name</p>
+<p>The page for changing your name (missing images)</p>
+
+<p>Final results views for both the player and host (missing images)</p>
+
+<p>The page between questions (missing images)</p>
 
 
 
