@@ -63,6 +63,24 @@ function sendPlayersToHost(room) {
   io.to(room + "host").emit("updatePlayers", sanitizedPlayers);
 }
 
+function calculateReadingTimeMs(string) {
+  if (!string) {
+    return 0;
+  }
+  let stringifiedString = String(string);
+   let wordsPerMinute = 100;
+   let spaces = 0;
+   for (let i = 0; i < stringifiedString.length; i++) {
+     if (stringifiedString[i] === ' ') {
+       spaces++;
+     }
+   }
+   let readingTimeSeconds = (spaces / wordsPerMinute) * 60;
+   let roundedDownReadingTimeSeconds = Math.ceil(readingTimeSeconds);
+   let readingTimeMilliseconds = roundedDownReadingTimeSeconds * 1000;
+    return readingTimeMilliseconds;
+}
+
 io.on("connection", (socket) => {
   //console.log("connect");
   socket.on("joinRoom", (room, uuid) => {
@@ -92,10 +110,17 @@ io.on("connection", (socket) => {
     let gameState = getGameState.get(roomCode)
     let game = gameCheck.all(roomCode)
     let questionType = getQuestionType.get(game[0]?.quiz_id, (Math.floor(gameState?.state / 2) + 1))
+    let question = getQuestion.get(game[0]?.quiz_id, (Math.floor(gameState?.state / 2) + 1))
     if (host?.uuid == uuid) {
       if (gameState?.state < (questionCount[0]['COUNT(*)'] * 2)) {
+        let readingTime = calculateReadingTimeMs(question?.title)
+        let additionalTime = 3000;
+        console.log(Date.now());
+        let timeToBeSet = Date.now() + Number(readingTime) + Number(additionalTime);
+        console.log("reading time: " + readingTime + "ms, additional time: " + additionalTime + "ms");
+        console.log(timeToBeSet);
         updapteGameState.run(gameState?.state + 2, roomCode)
-        addGameStateChange.run(roomCode, gameState?.state + 2, Date.now());
+        addGameStateChange.run(roomCode, gameState?.state + 2, timeToBeSet);
         io.to(roomCode).to(roomCode + "host").emit("nextQuestionSwap", (questionType?.type));
       }
     }
@@ -108,10 +133,18 @@ io.on("connection", (socket) => {
     let questionCount = getQuestionCountByRoomCode.all((roomCode))[0]['COUNT(*)'] * 2
     let gameState = getGameState.get(roomCode)
     let questionType = getQuestionTypeByRoomCodeAndOrder.get(roomCode, (Math.floor(gameState?.state / 2) + 1))
+    let question = getQuestionByRoomCodeAndOrder.get(roomCode, (Math.floor(gameState?.state / 2) + 1))
     if (host?.uuid == uuid) {
       if (gameState?.state < questionCount) {
         updapteGameState.run(gameState?.state + 2, roomCode)
-        addGameStateChange.run(roomCode, gameState?.state + 2, Date.now());
+        console.log("nextQuestionFromLeaderboard: " + roomCode + " state: " + gameState?.state + " questionType: " + questionType?.type + " questionTitle: " + questionType?.title)
+        let readingTime = calculateReadingTimeMs(question?.title)
+        let additionalTime = 3000;
+        console.log(Date.now())
+        let timeToBeSet = Date.now() + Number(readingTime) + Number(additionalTime);
+        console.log("reading time: " + readingTime + "ms, additional time: " + additionalTime + "ms")
+        console.log(timeToBeSet)
+        addGameStateChange.run(roomCode, gameState?.state + 2, timeToBeSet);
         io.to(roomCode).to(roomCode + "host").emit("nextQuestionSwap", (questionType?.type));
       }
     }
@@ -138,11 +171,16 @@ io.on("connection", (socket) => {
     let questionCount = getQuestionCountByRoomCode.all((roomCode))[0]['COUNT(*)'] * 2
     let gameState = getGameState.get(roomCode);
     let questionType = getQuestionTypeByRoomCodeAndOrder.get(roomCode, (Math.floor(gameState?.state / 2) + 1))
-
+    let question = getQuestionByRoomCodeAndOrder.get(roomCode, (Math.floor(gameState?.state / 2) + 1))
     if (host?.uuid == uuid) {
       if (gameState?.state < questionCount) {
         updapteGameState.run(gameState?.state + 2, roomCode)
-        addGameStateChange.run(roomCode, gameState?.state + 2, Date.now());
+        let readingTime = calculateReadingTimeMs(question?.title);
+        let additionalTime = 3000;
+        console.log(Date.now());
+        let timeToBeSet = Date.now() + Number(readingTime) + additionalTime;
+        console.log(timeToBeSet);
+        addGameStateChange.run(roomCode, gameState?.state + 2, timeToBeSet);
         io.to(roomCode).to(roomCode + "host").emit("skipQuestion", (questionType?.type));
       } else {
         io.to(roomCode + "host").to(roomCode).emit(" goToFinalResults");
@@ -1974,6 +2012,10 @@ app.get('/v1/questionintermediary/:roomcode', (req, res) => {
     console.log("question intermediary question score value not found")
     return res.sendStatus(404)
   }
+  let additionalTime = 3000;
+  let readingTime = calculateReadingTimeMs(questionTitle)
+  console.log("reading time: " + readingTime + "ms, additional time: " + additionalTime + "ms")
+  let totalTime = (Number(readingTime) + Number(additionalTime)) / 1000;
   return res.json({
     questionIndex: questionNumber,
     questionTitle: questionTitle,
@@ -1981,6 +2023,6 @@ app.get('/v1/questionintermediary/:roomcode', (req, res) => {
     pointValue: scoreValue,
     questionIndex: questionNumber,
     questionTotal: questionCount,
-    timeWaiting: 10
+    timeWaiting: totalTime
   })
 })

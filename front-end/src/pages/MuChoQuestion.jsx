@@ -34,6 +34,7 @@ function MuChoQuestion() {
     const answerResultBarRefs = useRef([]);
     const answerOptionColorSpotRefs = useRef([]);
     const answerResultBarDivRef = useRef(null);
+    const isRandomized = useRef(false);
     const [isFinalQuestion, setIsFinalQuestion] = useState(false);
     
     let answerOptionRefs = useRef([]);
@@ -68,6 +69,7 @@ function MuChoQuestion() {
             let answerOptions = response.data.answerOptions;
             console.log("before randomize: ", answerOptions);
             if (response.data.question.randomize_order) {
+                isRandomized.current = true;
                 answerOptions = pseudoRandomizeArrayOrder(answerOptions, response.data.question.title);
             }
             console.log("after randomize: ", answerOptions);
@@ -336,8 +338,28 @@ function MuChoQuestion() {
             withCredentials: true
         })
         .then((response) => {
-            console.log(response.data);
-            setResults(response.data.answerCounts);            
+            console.log("Results: ", response.data);
+           
+            // make the order of answerCounts match the order of answerOptions
+            let answerCounts = response.data.answerCounts;
+            console.log("answerCounts: ", answerCounts);
+            let orderedAnswerCounts = [];
+            if (isRandomized.current) {
+                for (let i = 0; i < answerOptions.length; i++) {
+                    let answerOption = answerOptions[i];
+                    for (let j = 0; j < answerCounts.length; j++) {
+                        let answerCount = answerCounts[j];
+                        if (answerOption.order_number === answerCount.answer_order) {
+                            orderedAnswerCounts[i] = answerCount;
+                            break;
+                        }
+                    }
+                }
+            } else {
+                orderedAnswerCounts = answerCounts;
+            }
+            console.log("Updated orderedAnswerCounts: ", orderedAnswerCounts);
+            setResults(orderedAnswerCounts);         
             setBarSizes();
         })
         .catch((error) => {
@@ -396,7 +418,7 @@ function MuChoQuestion() {
                 if (answerOption) {
                     let textElement = answerOption.querySelector('p');
                     if (textElement) {
-                        textElement.style.fontSize = '4vh';
+                        textElement.style.fontSize = '3vh';
                         for (let s = 3; s > 0.5 && (textElement.scrollWidth > answerOption.clientWidth || textElement.scrollHeight > answerOption.clientHeight); s -= 0.1) {
                             textElement.style.fontSize = s + 'vh';
                         }
